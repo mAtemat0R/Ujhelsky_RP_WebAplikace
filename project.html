@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Galerie — Detail</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .project-container{max-width:1100px;margin:0 auto;padding:1rem}
+    .project-card{padding:1.5rem;}
+    .project-layout{display:grid;grid-template-columns:1.2fr minmax(280px,0.8fr);gap:1.5rem;align-items:start}
+    .project-images{display:grid;gap:0.9rem}
+    .project-images img{width:100%;max-height:560px;object-fit:cover;border-radius:14px;box-shadow:var(--shadow-sm)}
+    .project-details{display:flex;flex-direction:column;gap:1rem}
+    .project-details h1{font-size:2.3rem;margin:0;line-height:1.05}
+    .project-details p{font-size:1.05rem;line-height:1.75;color:var(--muted);margin:0}
+    @media(max-width:900px){
+      .project-layout{grid-template-columns:1fr}
+      .project-images img{border-radius:12px;max-height:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="brand-link" href="index.html">
+          <img class="brand-logo" src="images/logo.png" alt="Mladý řemeslník logo">
+          <span class="brand-text"><span class="brand-strong">Mladý</span> <span class="brand-accent">řemeslník</span></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="project-container">
+      <article class="card project-card">
+        <a href="gallery.html" class="btn">← Zpět na galerii</a>
+        <div class="project-layout">
+          <div id="proj_images" class="project-images"></div>
+          <div class="project-details">
+            <h1 id="proj_title">Načítání…</h1>
+            <p id="proj_desc"></p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2023 Mladý řemeslník</div>
+  </footer>
+
+  <script src="project.js"></script>
+  <script src="lightbox.js"></script>
+</body>
+</html>

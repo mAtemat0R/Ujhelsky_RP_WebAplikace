@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <h2 style="text-align:center;margin-top:2rem">Přihlášení do adminu</h2>
+
+  <div style="max-width:420px;margin:2rem auto;padding:1rem">
+    <form id="loginForm">
+      <input type="text" id="loginUser" name="username" placeholder="Uživatelské jméno" required style="width:100%;padding:0.5rem;margin-bottom:0.6rem">
+      <input type="password" id="loginPass" name="password" placeholder="Heslo" required style="width:100%;padding:0.5rem;margin-bottom:0.6rem">
+      <div style="display:flex;gap:0.5rem">
+        <button id="submitLogin" type="submit" class="btn primary">Přihlásit</button>
+      </div>
+      <div id="loginMsg" style="margin-top:0.6rem;color:var(--muted)"></div>
+    </form>
+  </div>
+
+  <script>
+    const f = document.getElementById('loginForm');
+    const msg = document.getElementById('loginMsg');
+    f.addEventListener('submit', async (e)=>{
+      e.preventDefault(); msg.textContent='Přihlašování…';
+      const u = document.getElementById('loginUser').value;
+      const p = document.getElementById('loginPass').value;
+      try{
+        const res = await fetch('/api/auth/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+        if(!res.ok) throw new Error('Chyba');
+        msg.textContent='Přihlášeno — přesměrování…';
+        window.location.href = '/admin';
+      }catch(e){ msg.textContent='Chyba přihlášení'; }
+    });
+  </script>
+</body>
+</html>

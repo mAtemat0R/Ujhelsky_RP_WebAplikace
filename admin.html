@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin — Mladý řemeslník</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="brand-link" href="index.html">
+          <img class="brand-logo" src="images/logo.png" alt="Mladý řemeslník logo">
+          <span class="brand-text"><span class="brand-strong">Mladý</span> <span class="brand-accent">řemeslník</span></span>
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="#" id="navLogout">Odhlásit</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Admin rozhraní</h2>
+        <p class="section-sub">Přidejte novou zakázku do galerie nebo novou službu.</p>
+  <div style="display:grid;grid-template-columns:1fr;gap:1rem">
+          
+
+          <div class="card">
+            <h3>Přidat položku do galerie</h3>
+            <label for="gTitle">Název</label>
+            <input id="gTitle">
+            <label for="gDesc">Krátký popis</label>
+            <input id="gDesc">
+            <label for="gService">Služba (volitelné)</label>
+            <select id="gService"><option value="">-- žádná --</option></select>
+            <label for="gPhotos">Nahrát obrázky (před/po)</label>
+            <input id="gPhotos" type="file" accept="image/*" multiple>
+            <div style="display:flex;gap:0.5rem;margin-top:0.6rem">
+              <button id="addGallery" class="btn primary">Přidat do galerie</button>
+              <button id="clearGallery" class="btn">Vymazat pole</button>
+            </div>
+            <div id="galleryMsg" style="margin-top:0.6rem;color:var(--muted)"></div>
+          </div>
+
+          <div class="card">
+            <h3>Přidat službu</h3>
+            <label for="sTitle">Název služby</label>
+            <input id="sTitle">
+            <label for="sSlug">Slug (url fragment)</label>
+            <input id="sSlug" placeholder="např. elektro">
+            <label for="sDesc">Krátký popis</label>
+            <textarea id="sDesc" rows="6" placeholder="Můžete vložit víceřádkový popis, odrážky nebo detaily služby"></textarea>
+            <label for="sPhotos">Obrázky služby (volitelné)</label>
+            <input id="sPhotos" type="file" accept="image/*" multiple>
+            <div style="display:flex;gap:0.5rem;margin-top:0.6rem">
+              <button id="addService" class="btn primary">Přidat službu</button>
+              <button id="clearService" class="btn">Vymazat pole</button>
+            </div>
+            <div id="serviceMsg" style="margin-top:0.6rem;color:var(--muted)"></div>
+          </div>
+          <div class="card">
+            <h3>Uložené položky</h3>
+            <div id="savedList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <a class="brand-link" href="index.html">
+          <img class="brand-logo" src="images/logo.png" alt="Mladý řemeslník logo">
+          <span class="brand-text"><span class="brand-strong">Mladý</span> <span class="brand-accent">řemeslník</span></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>

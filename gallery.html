@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Galerie zakázek — Mladý řemeslník</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="brand-link" href="index.html">
+          <img class="brand-logo" src="images/logo.png" alt="Mladý řemeslník logo">
+          <span class="brand-text"><span class="brand-strong">Mladý</span> <span class="brand-accent">řemeslník</span></span>
+        </a>
+      </div>
+      
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1>Galerie zakázek</h1>
+
+
+      <div style="display:flex;gap:0.75rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap">
+        <input id="galleryInput" type="file" accept="image/*" style="display:none">
+      </div>
+
+      <div id="galleryGrid" class="services-grid"></div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2023 Mladý řemeslník</div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
